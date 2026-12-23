@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ef"><title>Bếp Nhà Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f7f5ef;--paper:#fffefa;--ink:#292c25;--muted:#77796f;--line:#e7e4da;--green:#315b43;--green2:#e7efe7;--red:#a33c32;--gold:#b68a42;--shadow:0 8px 28px #2527190d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:16px 16px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:600}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.danger{color:var(--red);border-color:#e8c9c4}.btn:disabled{opacity:.5;cursor:not-allowed}.muted{color:var(--muted)}.hidden{display:none!important}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.login{max-width:440px;margin:9vh auto}.login h2{margin:0 0 6px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700;color:#55594f}.field input,.field textarea,.field select{width:100%;border:1px solid #dcd9cf;background:white;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #315b4318}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.nav{display:flex;gap:8px;overflow:auto;padding:0 0 14px}.nav button{white-space:nowrap}.nav button.active{background:var(--green2);border-color:#c7d8c8;color:var(--green)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}.toolbar input{flex:1;min-width:170px;border:1px solid var(--line);border-radius:11px;padding:10px}.recipe{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.recipe:last-child{border:0}.thumb{width:66px;height:66px;border-radius:12px;background:#eee9dc;object-fit:cover;flex:none}.recipe>.thumb img{width:66px;height:66px;object-fit:cover;border-radius:12px}.recipe-info{flex:1;min-width:0}.recipe-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{display:inline-block;border-radius:99px;padding:3px 8px;background:#eeeae0;color:#615d50;font-size:11px;margin:4px 4px 0 0}.pill.green{background:var(--green2);color:var(--green)}.pill.gold{background:#f5eddb;color:#80612c}.pill.red{background:#f8e8e5;color:var(--red)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.section-title h2{font-size:19px;margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.itembox{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.itembox .field{margin:6px 0}.stepbox{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:white}.stephead{display:flex;justify-content:space-between;align-items:center}.preview{max-width:180px;max-height:180px;object-fit:cover;border-radius:12px;display:block;margin-top:8px}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}.gallery-tile{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f1eee5;min-height:90px}.gallery-tile img{width:100%;height:105px;object-fit:cover;display:block}.gallery-tile button{width:100%;border:0;border-top:1px solid var(--line);background:white;padding:7px;font-size:12px;color:var(--red)}.meta-note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px}.notice{padding:11px 13px;border-radius:12px;background:#edf3eb;color:#315b43;margin:10px 0;font-size:13px}.error{background:#faeae7;color:#963a31}.empty{text-align:center;padding:32px 12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.foot{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}.small{font-size:12px}.checkline{display:flex;gap:8px;align-items:center;margin:8px 0}.checkline input{width:auto}.busy{opacity:.6;pointer-events:none}.modal-backdrop{position:fixed;inset:0;background:#151810a8;z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}.modal{width:min(760px,100%);background:var(--paper);border-radius:18px;padding:18px;margin:auto;box-shadow:0 18px 60px #0004}.modal h2{margin:0 0 8px}.preview-hero{width:100%;max-height:320px;object-fit:cover;border-radius:14px;background:#eee;margin:10px 0}.preview-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.preview-gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px}.audit-list{padding-left:20px;margin:8px 0}.audit-list li{margin:5px 0}.audit-ok{color:#315b43}.audit-warn{color:#956b22}.preview-section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.preview-section h3{margin:0 0 8px;font-size:16px}.preview-section ol,.preview-section ul{padding-left:22px}.preview-section li{margin:6px 0}
+@media(min-width:760px){.app{padding:24px}.stats{grid-template-columns:repeat(3,180px)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}}
+@media(max-width:440px){.app{padding:10px 12px 80px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:21px}.row.mobile-stack{flex-direction:column}.recipe .actions .btn{padding:8px}.brand h1{font-size:18px}}
+.toolbar select{max-width:100%}#recipeCount{margin:-4px 0 8px;padding-left:2px}
+</style></head>
+<body>
+<div id="loginView" class="app login card">
+  <div class="brand"><div class="logo">🍲</div><div><h1>Bếp Nhà Studio</h1><small>Khu vực quản trị nội dung</small></div></div>
+  <h2 style="margin-top:24px">Đăng nhập Admin</h2><p class="muted">Đăng nhập bằng tài khoản đã được cấp role admin trong Supabase.</p>
+  <form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required placeholder="Email đăng ký Supabase"></div><div class="field"><label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu"></div><button class="btn primary" style="width:100%" type="submit">Đăng nhập</button></form>
+  <div id="loginMsg" class="notice hidden"></div><div class="foot">Kết nối Supabase · Quyền truy cập được kiểm soát bằng RLS</div>
+</div>
+<div id="mainView" class="app hidden">
+ <header class="top"><div class="brand"><div class="logo">🍲</div><div><h1>Bếp Nhà Studio</h1><small id="who">Quản trị nội dung</small></div></div><button class="btn" id="logoutBtn">Đăng xuất</button></header>
+ <nav class="nav"><button class="btn active" data-tab="dashboard">Tổng quan</button><button class="btn" data-tab="recipes">Công thức</button><button class="btn" data-tab="categories">Danh mục</button><button class="btn" data-tab="ingredients">Nguyên liệu</button><button class="btn" data-tab="tips">Mẹo hay</button></nav>
+ <div id="globalMsg" class="notice hidden"></div>
+ <section id="dashboardTab"><div class="section-title"><h2>Tổng quan</h2><span class="pill green">Admin</span></div><div class="stats"><div class="card stat"><strong id="statTotal">–</strong><span>Tổng công thức chính thức</span></div><div class="card stat"><strong id="statPublished">–</strong><span>Đã xuất bản</span></div><div class="card stat"><strong id="statDraft">–</strong><span>Bản nháp</span></div><div class="card stat"><strong id="statArchived">–</strong><span>Đã lưu trữ</span></div></div><div class="card"><b>Chào mừng đến Bếp Nhà Studio</b><p class="muted">Tạo và quản lý kho công thức chính thức. Công thức mới sẽ được lưu ở trạng thái Nháp; chỉ xuất hiện công khai sau khi em xuất bản.</p><button class="btn primary" id="newFromDash">＋ Thêm công thức</button></div></section>
+ <section id="recipesTab" class="hidden"><div class="section-title"><h2>Kho công thức</h2><button class="btn primary" id="newRecipeBtn">＋ Thêm mới</button></div><div class="toolbar"><input id="recipeSearch" placeholder="Tìm theo tên món…"><button class="btn" id="backupBtn" type="button">↓ Sao lưu dữ liệu</button><button class="btn" id="csvBtn" type="button">↓ Xuất danh sách CSV</button><select id="categoryFilter" class="btn"><option value="all">Tất cả danh mục</option></select><select id="statusFilter" class="btn"><option value="all">Tất cả trạng thái</option><option value="draft">Bản nháp</option><option value="published">Đã xuất bản</option><option value="archived">Đã lưu trữ</option></select><select id="recipeSort" class="btn" aria-label="Sắp xếp công thức"><option value="recent">Mới cập nhật</option><option value="oldest">Cập nhật lâu nhất</option><option value="name_asc">Tên A–Z</option><option value="name_desc">Tên Z–A</option><option value="duration_asc">Thời gian nấu tăng dần</option><option value="duration_desc">Thời gian nấu giảm dần</option></select></div><div id="recipeCount" class="muted small" aria-live="polite"></div><div id="recipeList" class="card"><div class="empty">Đang tải công thức…</div></div></section>
+ <section id="editorTab" class="hidden"><div class="section-title"><h2 id="editorTitle">Thêm công thức</h2><button class="btn" id="backRecipes">← Danh sách</button></div><form id="recipeForm" class="card">
+  <input type="hidden" id="recipeId">
+  <div class="field"><label>Tên món ăn *</label><input id="title" required maxlength="180" placeholder="Ví dụ: Gà kho gừng"></div>
+  <div class="field"><label>Tên tiếng Anh (không bắt buộc)</label><input id="titleEn" maxlength="180"></div>
+  <div class="field"><label>Mô tả món ăn</label><textarea id="description" placeholder="Giới thiệu ngắn về món ăn"></textarea></div>
+  <div class="grid2"><div class="field"><label>Khẩu phần</label><input id="servings" type="number" min="0.1" step="0.1" placeholder="2"></div><div class="field"><label>Độ khó</label><select id="difficulty"><option value="">Chưa chọn</option><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option></select></div><div class="field"><label>Thời gian chuẩn bị (phút)</label><input id="prep" type="number" min="0" step="1"></div><div class="field"><label>Thời gian nấu (phút)</label><input id="cook" type="number" min="0" step="1"></div></div>
+  <div class="field"><label>Danh mục</label><div id="categoryChoices" class="grid2"><span class="muted small">Đang tải…</span></div></div>
+  <div class="field"><label>Ảnh đại diện món ăn</label><input id="coverFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp"><img id="coverPreview" class="preview hidden" alt="Xem trước ảnh"><small class="muted">JPEG, PNG hoặc WebP · tối đa 10 MB. Ảnh đại diện hiển thị ở danh sách công thức.</small></div>
+  <div class="field"><label>Thư viện ảnh món ăn</label><input id="galleryFiles" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple><small class="muted">Có thể chọn nhiều ảnh thành phẩm hoặc ảnh minh họa. Mỗi ảnh tối đa 10 MB.</small><div id="galleryPreview" class="gallery-grid"></div><div id="existingGallery" class="gallery-grid"></div></div>
+  <div class="card" style="padding:12px;margin:10px 0;background:#f8f7f1"><b>Thông tin nguồn ảnh</b><p class="meta-note">Áp dụng cho ảnh đại diện và các ảnh mới tải lên trong lần lưu này. Hãy ghi nguồn và quyền sử dụng để quản lý bản quyền nội dung.</p><div class="field"><label>Nguồn ảnh / Tác giả</label><input id="imageSource" maxlength="200" placeholder="Ví dụ: Ảnh tự chụp bởi Bếp Nhà"></div><div class="field"><label>Đường dẫn nguồn ảnh (nếu có)</label><input id="imageSourceUrl" type="url" placeholder="https://..."></div><div class="field"><label>Quyền sử dụng ảnh *</label><select id="imageRights"><option value="">Chọn quyền sử dụng</option><option value="owned">Ảnh do Bếp Nhà tự tạo / sở hữu</option><option value="licensed">Đã có giấy phép sử dụng</option><option value="permission">Được chủ sở hữu cho phép</option><option value="public_domain">Phạm vi công cộng / Public domain</option><option value="user_submitted">Người dùng cung cấp, đã xác nhận quyền</option></select></div></div>
+  <div class="field"><label>Nguyên liệu</label><div id="ingredientRows"></div><button type="button" class="btn" id="addIngredient">＋ Thêm nguyên liệu</button></div>
+  <div class="field"><label>Các bước thực hiện</label><div id="steps"></div><button type="button" class="btn" id="addStep">＋ Thêm bước</button></div>
+  <div class="field"><label>Trạng thái</label><select id="status"><option value="draft">Bản nháp</option><option value="published">Xuất bản</option><option value="archived">Lưu trữ</option></select><small class="muted">Công thức chính thức luôn có chế độ hiển thị công khai; bản nháp chưa hiển thị cho người dùng.</small></div>
+  <div class="actions"><button class="btn" type="button" id="previewRecipeBtn">Xem trước & kiểm tra</button><button class="btn primary" type="submit" id="saveRecipe">Lưu công thức</button><button class="btn" type="button" id="testStorage">Kiểm tra kết nối</button><button class="btn" type="button" id="cancelEditor">Hủy</button><button class="btn danger hidden" type="button" id="deleteRecipe">Xóa công thức</button></div>
+  <div id="formMsg" class="notice hidden"></div>
+ </form></section>
+ <section id="categoriesTab" class="hidden"><div class="section-title"><h2>Danh mục món ăn</h2></div><form id="categoryForm" class="card"><input type="hidden" id="catId"><div class="field"><b id="categoryFormTitle">Thêm danh mục mới</b><small class="muted">Có thể sửa tên, slug và mô tả. Chỉ xóa được danh mục chưa gắn với công thức.</small></div><div class="row mobile-stack"><div class="field"><label>Tên danh mục</label><input id="catName" required placeholder="Ví dụ: Món Nhật"></div><div class="field"><label>Slug (không dấu)</label><input id="catSlug" required placeholder="mon-nhat"></div></div><div class="field"><label>Mô tả</label><input id="catDesc"></div><div class="actions"><button class="btn primary" type="submit" id="saveCategoryBtn">Thêm danh mục</button><button class="btn hidden" type="button" id="cancelCategoryEdit">Hủy sửa</button></div><div id="categoryFormMsg" class="notice hidden"></div></form><div id="categoryList" class="card" style="margin-top:12px">Đang tải…</div></section>
+
+ <section id="tipsTab" class="hidden">
+  <div class="section-title"><h2>Quản lý Mẹo hay</h2><button class="btn primary" id="newTipBtn">＋ Thêm mẹo</button></div>
+  <div id="tipsMsg" class="notice hidden"></div>
+  <form id="tipForm" class="card">
+   <input type="hidden" id="tipId">
+   <div class="field"><label>Tiêu đề *</label><input id="tipTitle" required maxlength="180" placeholder="Ví dụ: Bí quyết luộc rau xanh"></div>
+   <div class="field"><label>Nội dung mẹo *</label><textarea id="tipContent" required placeholder="Viết hướng dẫn chi tiết..." style="min-height:150px"></textarea></div>
+   <div class="grid2">
+    <div class="field"><label>Danh mục *</label><input id="tipCategory" required maxlength="80" placeholder="Sơ chế, Bảo quản, Kỹ thuật nấu..."></div>
+    <div class="field"><label>Thứ tự hiển thị</label><input id="tipSort" type="number" value="100" step="1"></div>
+   </div>
+   <div class="field"><label>Ảnh minh họa (không bắt buộc)</label><input id="tipImage" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPEG, PNG, WebP · tối đa 10 MB. Lưu trong bucket recipe-media.</small></div>
+   <div class="field"><label>Trạng thái</label><select id="tipStatus"><option value="draft">Bản nháp</option><option value="published">Đã xuất bản</option></select></div>
+   <div class="actions"><button class="btn primary" type="submit" id="saveTipBtn">Lưu mẹo</button><button class="btn" type="button" id="resetTipBtn">Làm mới</button></div>
+   <div id="tipFormMsg" class="notice hidden"></div>
+  </form>
+  <div class="section-title" style="margin-top:18px"><h2>Danh sách mẹo</h2><select id="tipFilter" class="btn"><option value="all">Tất cả trạng thái</option><option value="draft">Bản nháp</option><option value="published">Đã xuất bản</option></select></div>
+  <div id="tipList" class="card"><div class="empty">Đang tải...</div></div>
+ </section>
+ <section id="ingredientsTab" class="hidden"><div class="section-title"><h2>Thư viện nguyên liệu</h2></div><form id="masterIngredientForm" class="card"><input type="hidden" id="ingId"><div class="field"><b id="ingredientFormTitle">Thêm nguyên liệu mới</b><small class="muted">Có thể sửa thông tin nguyên liệu. Chỉ xóa được nguyên liệu chưa được dùng trong công thức.</small></div><div class="row mobile-stack"><div class="field"><label>Tên nguyên liệu *</label><input id="ingName" required placeholder="Ví dụ: Thịt gà"></div><div class="field"><label>Tên tiếng Anh</label><input id="ingNameEn"></div></div><div class="row mobile-stack"><div class="field"><label>Nhóm nguyên liệu</label><input id="ingGroup" placeholder="Thịt, rau củ, gia vị…"></div><div class="field"><label>Đơn vị mặc định</label><input id="ingUnit" placeholder="g, ml, quả…"></div></div><label class="checkline"><input id="ingAllergen" type="checkbox"> Là chất gây dị ứng</label><div class="actions"><button class="btn primary" type="submit" id="saveIngredientBtn">Thêm nguyên liệu</button><button class="btn hidden" type="button" id="cancelIngredientEdit">Hủy sửa</button></div><div id="ingredientFormMsg" class="notice hidden"></div></form><div class="toolbar"><input id="ingredientSearch" placeholder="Tìm nguyên liệu…"></div><div id="masterIngredientList" class="card">Đang tải…</div></section>
+ <div id="recipePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="previewHeading"><div class="modal"><div class="section-title"><h2 id="previewHeading">Xem trước công thức</h2><button type="button" class="btn" id="closePreview">Đóng</button></div><div id="qualityAudit" class="notice"></div><article id="recipePreviewContent"></article><div class="actions" style="margin-top:16px"><button type="button" class="btn" id="closePreviewBottom">Quay lại chỉnh sửa</button></div></div></div>
+ <div class="foot">Bếp Nhà Studio v2.1 · Trung tâm quản trị nội dung · Bộ lọc danh mục · Xuất CSV · Chuẩn hóa đường dẫn upload thư viện ảnh · Kiểm tra riêng Database và Storage · Chẩn đoán từng request upload và metadata · Tương thích Android · Metadata bản quyền · Sao lưu JSON</div>
+</div>
+<script>
+(() => {
+ const SUPABASE_URL='https://qfbidkfkvqmbkkjyrsap.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RmBc9TpvS8KnX1E5kVHSXg_Kbs0OFXs';
+ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const $=id=>document.getElementById(id); let currentUser=null,categories=[],ingredients=[],coverLocalUrl=null,galleryLocalUrls=[],galleryExisting=[],currentRecipeRows=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const msg=(el,text,error=false)=>{el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error');};
+ const hide=el=>el.classList.add('hidden'); const val=id=>$(id).value.trim();
+ const num=id=>val(id)===''?null:Number(val(id));
+ function showLogin(){ $('loginView').classList.remove('hidden');$('mainView').classList.add('hidden'); }
+ function showMain(){ $('loginView').classList.add('hidden');$('mainView').classList.remove('hidden'); }
+ function switchTab(tab){['dashboard','recipes','editor','categories','ingredients','tips'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='recipes')loadRecipes();if(tab==='categories')loadCategories();if(tab==='ingredients')loadIngredients();if(tab==='tips')loadTips();if(tab==='dashboard')loadStats();}
+ async function ensureAdmin(){const {data,error}=await sb.from('profiles').select('id,role,display_name').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(!data||data.role!=='admin')throw new Error('Tài khoản này chưa có quyền Admin. Hãy kiểm tra role trong public.profiles.');$('who').textContent=data.display_name||currentUser.email;}
+ async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){showLogin();return;}currentUser=session.user;try{await ensureAdmin();showMain();await Promise.all([loadStats(),loadCategories(),loadIngredients()]);}catch(e){await sb.auth.signOut();showLogin();msg($('loginMsg'),e.message,true);}}
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();hide($('loginMsg'));const b=e.submitter;b.disabled=true;b.textContent='Đang đăng nhập…';try{const {data,error}=await sb.auth.signInWithPassword({email:val('email'),password:$('password').value});if(error)throw error;currentUser=data.user;await ensureAdmin();showMain();await Promise.all([loadStats(),loadCategories(),loadIngredients()]);}catch(err){await sb.auth.signOut();msg($('loginMsg'),err.message||'Không đăng nhập được.',true);}finally{b.disabled=false;b.textContent='Đăng nhập';}});
+ $('logoutBtn').onclick=async()=>{await sb.auth.signOut();currentUser=null;showLogin();};
+ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+ $('newRecipeBtn').onclick=$('newFromDash').onclick=()=>openNewRecipe();$('backRecipes').onclick=$('cancelEditor').onclick=()=>{clearGalleryPreviews();switchTab('recipes');};
+ async function loadStats(){const {data,error}=await sb.from('recipes').select('id,status').eq('source_type','official');if(error){msg($('globalMsg'),error.message,true);return;}const a=data||[];$('statTotal').textContent=a.length;$('statPublished').textContent=a.filter(x=>x.status==='published').length;$('statDraft').textContent=a.filter(x=>x.status==='draft').length;$('statArchived').textContent=a.filter(x=>x.status==='archived').length;}
+ async function loadRecipes(){const box=$('recipeList');box.innerHTML='<div class="empty">Đang tải…</div>';let q=sb.from('recipes').select('id,title,description,status,prep_time_minutes,cook_time_minutes,created_at').eq('source_type','official');const sort=$('recipeSort')?.value||'recent';if(sort==='recent')q=q.order('updated_at',{ascending:false});else if(sort==='oldest')q=q.order('updated_at',{ascending:true});else if(sort==='name_asc')q=q.order('title',{ascending:true});else if(sort==='name_desc')q=q.order('title',{ascending:false});else if(sort==='duration_asc')q=q.order('prep_time_minutes',{ascending:true,nullsFirst:false}).order('cook_time_minutes',{ascending:true,nullsFirst:false});else if(sort==='duration_desc')q=q.order('prep_time_minutes',{ascending:false,nullsFirst:false}).order('cook_time_minutes',{ascending:false,nullsFirst:false});const st=$('statusFilter').value;if(st!=='all')q=q.eq('status',st);const search=val('recipeSearch');if(search)q=q.ilike('title','%'+search+'%');const {data,error}=await q.limit(200);if(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';return;}let rows=data||[];const selectedCategory=$('categoryFilter')?.value||'all';if(selectedCategory!=='all'&&rows.length){const {data:links,error:linkError}=await sb.from('recipe_categories').select('recipe_id').eq('category_id',selectedCategory).in('recipe_id',rows.map(r=>r.id));if(linkError){box.innerHTML='<div class="empty">'+esc(linkError.message)+'</div>';return;}const matched=new Set((links||[]).map(x=>x.recipe_id));rows=rows.filter(r=>matched.has(r.id));}currentRecipeRows=rows;$('recipeCount').textContent='Hiển thị '+rows.length+' công thức'+((data||[]).length>=200?' trong 200 kết quả đầu (hãy thu hẹp bộ lọc nếu cần)':'')+'.';if(!rows.length){box.innerHTML='<div class="empty">Chưa có công thức phù hợp. Thử đổi bộ lọc hoặc nhấn “Thêm mới”.</div>';return;}const ids=rows.map(r=>r.id);let imageMap={};if(ids.length){const {data:imgs}=await sb.from('recipe_images').select('recipe_id,storage_path').in('recipe_id',ids).eq('image_type','cover');for(const im of (imgs||[])){const {data:u}=await sb.storage.from('recipe-media').createSignedUrl(im.storage_path,1800);if(u?.signedUrl)imageMap[im.recipe_id]=u.signedUrl;}}box.innerHTML=rows.map(r=>`<div class="recipe"><div class="thumb">${imageMap[r.id]?`<img class="thumb" src="${imageMap[r.id]}" alt="">`:'<div class="thumb" style="display:grid;place-items:center">🍽️</div>'}</div><div class="recipe-info"><b>${esc(r.title)}</b><span class="pill ${r.status==='published'?'green':r.status==='archived'?'red':'gold'}">${r.status==='published'?'Đã xuất bản':r.status==='archived'?'Lưu trữ':'Bản nháp'}</span><span class="pill">${(r.prep_time_minutes||0)+(r.cook_time_minutes||0)} phút</span></div><div class="actions"><button class="btn" data-edit="${r.id}">Sửa</button></div></div>`).join('');box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecipe(b.dataset.edit));}
+
+ // v2.1: Admin-only CRUD for curated cooking tips.
+ let currentTips = [];
+ function resetTipForm(){
+   $('tipForm').reset(); $('tipId').value=''; $('tipSort').value='100'; $('tipStatus').value='draft';
+   $('saveTipBtn').textContent='Lưu mẹo'; hide($('tipFormMsg'));
+ }
+ async function loadTips(){
+   const box=$('tipList'); box.innerHTML='<div class="empty">Đang tải mẹo...</div>';
+   const {data,error}=await sb.from('cooking_tips').select('*').order('sort_order').order('created_at',{ascending:false});
+   if(error){box.innerHTML='<div class="notice error">Không tải được Mẹo hay. Hãy chạy file SQL migration v2.3 trước. '+esc(error.message)+'</div>';return;}
+   currentTips=data||[]; renderTips();
+ }
+ function renderTips(){
+   const filter=$('tipFilter').value;
+   const rows=currentTips.filter(x=>filter==='all'||x.status===filter);
+   $('tipList').innerHTML=rows.length?rows.map(t=>`<div class="recipe"><div class="recipe-info"><b>${esc(t.title)}</b><span class="pill ${t.status==='published'?'green':'gold'}">${t.status==='published'?'Đã xuất bản':'Bản nháp'}</span><span class="pill">${esc(t.category||'')}</span><div class="muted small">${esc((t.content||'').slice(0,150))}</div></div><div class="actions"><button class="btn" data-tip-edit="${t.id}">Sửa</button><button class="btn danger" data-tip-delete="${t.id}">Xóa</button></div></div>`).join(''):'<div class="empty">Chưa có mẹo nào.</div>';
+   $('tipList').querySelectorAll('[data-tip-edit]').forEach(b=>b.onclick=()=>editTip(b.dataset.tipEdit));
+   $('tipList').querySelectorAll('[data-tip-delete]').forEach(b=>b.onclick=()=>deleteTip(b.dataset.tipDelete));
+ }
+ function editTip(id){
+   const t=currentTips.find(x=>x.id===id); if(!t)return;
+   $('tipId').value=t.id;$('tipTitle').value=t.title||'';$('tipContent').value=t.content||'';
+   $('tipCategory').value=t.category||'';$('tipSort').value=t.sort_order??100;$('tipStatus').value=t.status||'draft';
+   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ async function deleteTip(id){
+   const t=currentTips.find(x=>x.id===id);if(!t||!confirm('Xóa mẹo “'+t.title+'”?'))return;
+   const {error}=await sb.from('cooking_tips').delete().eq('id',id);
+   if(error){alert('Không xóa được: '+error.message);return;}
+   await loadTips();
+ }
+ $('newTipBtn').onclick=resetTipForm;$('resetTipBtn').onclick=resetTipForm;$('tipFilter').onchange=renderTips;
+ $('tipForm').onsubmit=async e=>{
+   e.preventDefault();const b=$('saveTipBtn');b.disabled=true;
+   try{
+     const id=val('tipId');const payload={title:val('tipTitle'),content:val('tipContent'),category:val('tipCategory'),sort_order:Number(val('tipSort'))||100,status:val('tipStatus')};
+     const file=$('tipImage').files[0];
+     if(file){
+       if(file.size>10*1024*1024)throw new Error('Ảnh vượt quá 10 MB.');
+       if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Chỉ hỗ trợ JPEG, PNG hoặc WebP.');
+       const tipId=id||crypto.randomUUID();const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+       const path=`tips/${tipId}/${Date.now()}.${ext}`;
+       const up=await sb.storage.from('recipe-media').upload(path,file,{upsert:true,contentType:file.type});
+       if(up.error)throw up.error;payload.image_path=path;
+     }
+     const result=id?await sb.from('cooking_tips').update(payload).eq('id',id):await sb.from('cooking_tips').insert(payload);
+     if(result.error)throw result.error;
+     resetTipForm();await loadTips();msg($('tipsMsg'),'Đã lưu mẹo thành công.');
+   }catch(err){msg($('tipFormMsg'),err.message||'Không lưu được mẹo.',true);}
+   finally{b.disabled=false;}
+ };
+
+ $('recipeSearch').addEventListener('input',()=>loadRecipes());$('statusFilter').onchange=loadRecipes;$('recipeSort').onchange=loadRecipes;$('categoryFilter').onchange=loadRecipes;
+ async function loadCategories(){const {data,error}=await sb.from('categories').select('id,name,slug,description,is_active,sort_order').order('sort_order').order('name');if(error){msg($('globalMsg'),error.message,true);return;}categories=data||[];const cf=$('categoryFilter');if(cf){const keep=cf.value;cf.innerHTML='<option value="all">Tất cả danh mục</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');cf.value=categories.some(c=>c.id===keep)?keep:'all';}renderCategoryChoices();if(!$('categoryList').classList.contains('hidden'))renderCategoryList();}
+ function renderCategoryChoices(){const box=$('categoryChoices');if(!categories.length){box.innerHTML='<span class="muted small">Chưa có danh mục. Tạo ở tab Danh mục.</span>';return;}box.innerHTML=categories.filter(c=>c.is_active).map(c=>`<label class="checkline itembox"><input type="checkbox" value="${c.id}" class="cat-check"> ${esc(c.name)}</label>`).join('');}
+ function renderCategoryList(){const box=$('categoryList');box.innerHTML=categories.length?categories.map(c=>`<div class="recipe"><div class="recipe-info"><b>${esc(c.name)}</b><span class="muted small">${esc(c.slug)} · ${c.is_active?'Đang hoạt động':'Đã ẩn'}${c.description?' · '+esc(c.description):''}</span></div><div class="actions"><button class="btn" data-edit-cat="${c.id}">Sửa</button><button class="btn" data-toggle-cat="${c.id}" data-active="${c.is_active}">${c.is_active?'Ẩn':'Hiện'}</button><button class="btn danger" data-delete-cat="${c.id}">Xóa</button></div></div>`).join(''):'<div class="empty">Chưa có danh mục.</div>';box.querySelectorAll('[data-edit-cat]').forEach(b=>b.onclick=()=>editCategory(b.dataset.editCat));box.querySelectorAll('[data-toggle-cat]').forEach(b=>b.onclick=async()=>{const {error}=await sb.from('categories').update({is_active:b.dataset.active!=='true'}).eq('id',b.dataset.toggleCat);if(error)alert(error.message);else await loadCategories();});box.querySelectorAll('[data-delete-cat]').forEach(b=>b.onclick=()=>deleteCategory(b.dataset.deleteCat));}
+ function resetCategoryForm(){ $('categoryForm').reset();$('catId').value='';$('categoryFormTitle').textContent='Thêm danh mục mới';$('saveCategoryBtn').textContent='Thêm danh mục';$('cancelCategoryEdit').classList.add('hidden');hide($('categoryFormMsg')); }
+ function editCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;$('catId').value=c.id;$('catName').value=c.name||'';$('catSlug').value=c.slug||'';$('catDesc').value=c.description||'';$('categoryFormTitle').textContent='Chỉnh sửa danh mục';$('saveCategoryBtn').textContent='Lưu thay đổi';$('cancelCategoryEdit').classList.remove('hidden');hide($('categoryFormMsg'));window.scrollTo({top:0,behavior:'smooth'});}
+ async function deleteCategory(id){const c=categories.find(x=>x.id===id);if(!c)return;if(!confirm(`Xóa danh mục “${c.name}”? Nếu danh mục đã gắn với công thức, hệ thống sẽ không cho xóa.`))return;const {count,error:countError}=await sb.from('recipe_categories').select('recipe_id',{count:'exact',head:true}).eq('category_id',id);if(countError){msg($('globalMsg'),countError.message,true);return;}if((count||0)>0){alert(`Không thể xóa “${c.name}” vì đang được gắn với ${count} công thức. Em có thể ẩn danh mục thay vì xóa.`);return;}const {error}=await sb.from('categories').delete().eq('id',id);if(error){alert('Không xóa được danh mục: '+error.message);return;}await loadCategories();msg($('globalMsg'),`Đã xóa danh mục “${c.name}”.`);}
+ $('cancelCategoryEdit').onclick=resetCategoryForm;
+ $('categoryForm').onsubmit=async e=>{e.preventDefault();const id=val('catId');const payload={name:val('catName'),slug:val('catSlug'),description:val('catDesc')||null};const b=$('saveCategoryBtn');b.disabled=true;hide($('categoryFormMsg'));try{const result=id?await sb.from('categories').update(payload).eq('id',id):await sb.from('categories').insert(payload);if(result.error)throw result.error;resetCategoryForm();await loadCategories();renderCategoryList();msg($('globalMsg'),id?'Đã cập nhật danh mục.':'Đã thêm danh mục mới.');}catch(err){msg($('categoryFormMsg'),err.message||'Không lưu được danh mục.',true);}finally{b.disabled=false;b.textContent=val('catId')?'Lưu thay đổi':'Thêm danh mục';}};
+ async function loadIngredients(){const {data,error}=await sb.from('ingredients').select('id,name,name_en,ingredient_group,default_unit,is_allergen').order('name').limit(1000);if(error){msg($('globalMsg'),error.message,true);return;}ingredients=data||[];renderIngredientList();renderIngredientRows();}
+ function renderIngredientList(){const term=val('ingredientSearch').toLowerCase();const list=ingredients.filter(i=>i.name.toLowerCase().includes(term)||(i.name_en||'').toLowerCase().includes(term));$('masterIngredientList').innerHTML=list.length?list.map(i=>`<div class="recipe"><div class="recipe-info"><b>${esc(i.name)}</b><span class="muted small">${esc(i.name_en||'Chưa có tên tiếng Anh')} · ${esc(i.ingredient_group||'Chưa phân nhóm')} · ${esc(i.default_unit||'Chưa có đơn vị')}${i.is_allergen?' · Dị ứng':''}</span></div><div class="actions"><button class="btn" type="button" data-edit-ing="${i.id}">Sửa</button><button class="btn danger" type="button" data-delete-ing="${i.id}">Xóa</button></div></div>`).join(''):'<div class="empty">Chưa có nguyên liệu.</div>';$('masterIngredientList').querySelectorAll('[data-edit-ing]').forEach(b=>b.onclick=()=>editIngredient(b.dataset.editIng));$('masterIngredientList').querySelectorAll('[data-delete-ing]').forEach(b=>b.onclick=()=>deleteIngredient(b.dataset.deleteIng));}
+ function resetIngredientForm(){ $('masterIngredientForm').reset();$('ingId').value='';$('ingredientFormTitle').textContent='Thêm nguyên liệu mới';$('saveIngredientBtn').textContent='Thêm nguyên liệu';$('cancelIngredientEdit').classList.add('hidden');hide($('ingredientFormMsg')); }
+ function editIngredient(id){const i=ingredients.find(x=>x.id===id);if(!i)return;$('ingId').value=i.id;$('ingName').value=i.name||'';$('ingNameEn').value=i.name_en||'';$('ingGroup').value=i.ingredient_group||'';$('ingUnit').value=i.default_unit||'';$('ingAllergen').checked=!!i.is_allergen;$('ingredientFormTitle').textContent='Chỉnh sửa nguyên liệu';$('saveIngredientBtn').textContent='Lưu thay đổi';$('cancelIngredientEdit').classList.remove('hidden');hide($('ingredientFormMsg'));$('ingName').focus();window.scrollTo({top:0,behavior:'smooth'});}
+ async function deleteIngredient(id){const i=ingredients.find(x=>x.id===id);if(!i)return;if(!confirm(`Xóa nguyên liệu “${i.name}”? Nếu nguyên liệu đã được dùng trong công thức, hệ thống sẽ không cho xóa để tránh làm hỏng dữ liệu.`))return;const {count,error:countError}=await sb.from('recipe_ingredients').select('id',{count:'exact',head:true}).eq('ingredient_id',id);if(countError){msg($('globalMsg'),countError.message,true);return;}if((count||0)>0){alert(`Không thể xóa “${i.name}” vì đang được sử dụng trong ${count} dòng nguyên liệu của công thức. Em có thể sửa tên/thông tin thay vì xóa.`);return;}const {error}=await sb.from('ingredients').delete().eq('id',id);if(error){alert('Không xóa được nguyên liệu: '+error.message);return;}await loadIngredients();msg($('globalMsg'),`Đã xóa nguyên liệu “${i.name}”.`);}
+ $('ingredientSearch').oninput=renderIngredientList;
+ $('cancelIngredientEdit').onclick=resetIngredientForm;
+ $('masterIngredientForm').onsubmit=async e=>{e.preventDefault();const id=val('ingId');const payload={name:val('ingName'),name_en:val('ingNameEn')||null,ingredient_group:val('ingGroup')||null,default_unit:val('ingUnit')||null,is_allergen:$('ingAllergen').checked};const b=$('saveIngredientBtn');b.disabled=true;hide($('ingredientFormMsg'));try{const result=id?await sb.from('ingredients').update(payload).eq('id',id):await sb.from('ingredients').insert(payload);if(result.error)throw result.error;resetIngredientForm();await loadIngredients();msg($('globalMsg'),id?'Đã cập nhật nguyên liệu.':'Đã thêm nguyên liệu mới.');}catch(err){msg($('ingredientFormMsg'),err.message||'Không lưu được nguyên liệu.',true);}finally{b.disabled=false;b.textContent=val('ingId')?'Lưu thay đổi':'Thêm nguyên liệu';}};
+ function ingredientRow(data={}){const id='ir'+Math.random().toString(36).slice(2);const options='<option value="">Chọn nguyên liệu</option>'+ingredients.map(i=>`<option value="${i.id}" ${data.ingredient_id===i.id?'selected':''}>${esc(i.name)}</option>`).join('');return `<div class="itembox ingredient-row" data-row="${id}"><div class="field"><label>Nguyên liệu</label><select class="ir-id">${options}</select></div><div class="row"><div class="field"><label>Số lượng</label><input class="ir-qty" type="number" min="0" step="0.001" value="${data.quantity??''}" placeholder="200"></div><div class="field"><label>Đơn vị</label><input class="ir-unit" value="${esc(data.unit||'')}" placeholder="g, ml, muỗng…"></div></div><div class="field"><label>Ghi chú sơ chế</label><input class="ir-note" value="${esc(data.preparation_note||'')}" placeholder="Thái lát, băm nhỏ…"></div><label class="checkline"><input type="checkbox" class="ir-optional" ${data.is_optional?'checked':''}> Không bắt buộc</label><button type="button" class="btn danger ir-remove">Xóa nguyên liệu</button></div>`;}
+ function renderIngredientRows(rows=[]){$('ingredientRows').innerHTML=rows.map(ingredientRow).join('');$('ingredientRows').querySelectorAll('.ir-remove').forEach(b=>b.onclick=()=>b.closest('.ingredient-row').remove());}
+ $('addIngredient').onclick=()=>{if(!ingredients.length){alert('Em cần tạo nguyên liệu trong tab Nguyên liệu trước.');return;}const box=document.createElement('div');box.innerHTML=ingredientRow();const node=box.firstElementChild;$('ingredientRows').append(node);node.querySelector('.ir-remove').onclick=()=>node.remove();};
+ function stepRow(data={},n=1){return `<div class="stepbox"><div class="stephead"><b class="step-label">Bước ${n}</b><button type="button" class="btn danger step-remove">Xóa</button></div><div class="field"><label>Nội dung thực hiện *</label><textarea class="step-instruction" required placeholder="Mô tả rõ thao tác nấu…">${esc(data.instruction||'')}</textarea></div><div class="row"><div class="field"><label>Thời gian (giây)</label><input class="step-duration" type="number" min="0" value="${data.duration_seconds??''}"></div><div class="field"><label>Nhiệt độ (°C)</label><input class="step-temp" type="number" step="0.1" value="${data.temperature_c??''}"></div></div></div>`;}
+ function renderSteps(rows=[]){$('steps').innerHTML=rows.map((r,i)=>stepRow(r,i+1)).join('');wireStepRemove();}
+ function wireStepRemove(){$('steps').querySelectorAll('.step-remove').forEach(b=>b.onclick=()=>{b.closest('.stepbox').remove();renumberSteps();});}
+ function renumberSteps(){$('steps').querySelectorAll('.stepbox').forEach((x,i)=>x.querySelector('.step-label').textContent='Bước '+(i+1));}
+ $('addStep').onclick=()=>{const n=$('steps').querySelectorAll('.stepbox').length+1;$('steps').insertAdjacentHTML('beforeend',stepRow({},n));wireStepRemove();};
+ function clearGalleryPreviews(){galleryLocalUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});galleryLocalUrls=[];$('galleryPreview').innerHTML='';}
+ async function fileToDataURL(file){
+   // Android document providers may expose a File whose FileReader path fails.
+   // Try FileReader, then Blob.arrayBuffer; the latter often works on newer Chrome.
+   try { return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('FileReader failed'));reader.readAsDataURL(file);}); }
+   catch(firstError) {
+     try {
+       if(typeof file.arrayBuffer==='function'){
+         const buffer=await file.arrayBuffer();
+         if(buffer && buffer.byteLength){
+           const blob=new Blob([buffer],{type:file.type||'application/octet-stream'});
+           return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Blob reader failed'));reader.readAsDataURL(blob);});
+         }
+       }
+     } catch(secondError) {}
+     throw new Error('Trình duyệt không đọc được dữ liệu ảnh từ nguồn Android này. Hãy mở ứng dụng Tệp của tôi, sao chép ảnh sang thư mục Download rồi chọn lại ảnh trong Download. Nếu vẫn lỗi, hãy thử mở Studio bằng Chrome từ một địa chỉ HTTPS thay vì mở file HTML trực tiếp.');
+   }
+ }
+ function isSupportedImage(file){const name=(file.name||'').toLowerCase();const type=(file.type||'').toLowerCase();return ['image/jpeg','image/png','image/webp'].includes(type)||/\.(jpe?g|png|webp)$/.test(name);}
+ function loadImageFromDataURL(dataUrl){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{if(!img.naturalWidth||!img.naturalHeight)reject(new Error('Ảnh không có kích thước hợp lệ.'));else resolve(img);};img.onerror=()=>reject(new Error('Trình duyệt Android không giải mã được ảnh. Nếu ảnh là HEIC/HEIF, hãy chuyển sang JPG rồi tải lại.'));img.src=dataUrl;});}
+ function renderExistingGallery(){ $('existingGallery').innerHTML=galleryExisting.map((im,i)=>`<div class="gallery-tile"><img src="${im.url}" alt=""><button type="button" data-remove-gallery="${im.id}">Xóa ảnh</button></div>`).join('');$('existingGallery').querySelectorAll('[data-remove-gallery]').forEach(b=>b.onclick=async()=>{if(!confirm('Xóa ảnh này khỏi công thức?'))return;const im=galleryExisting.find(x=>x.id===b.dataset.removeGallery);if(!im)return;try{const rm=await sb.storage.from('recipe-media').remove([im.storage_path]);if(rm.error)throw rm.error;const dr=await sb.from('recipe_images').delete().eq('id',im.id);if(dr.error)throw dr.error;galleryExisting=galleryExisting.filter(x=>x.id!==im.id);renderExistingGallery();}catch(e){alert('Không xóa được ảnh: '+e.message);}});}
+ $('galleryFiles').onchange=async()=>{clearGalleryPreviews();const files=[...$('galleryFiles').files];for(const f of files){if(!isSupportedImage(f)||f.size>10*1024*1024){alert('Mỗi ảnh phải là JPG, PNG hoặc WebP và không quá 10 MB.');$('galleryFiles').value='';clearGalleryPreviews();return;}const tile=document.createElement('div');tile.className='gallery-tile';tile.innerHTML=`<div class="small" style="padding:8px">Đang kiểm tra ảnh…</div><div class="small" style="padding:5px">${esc(f.name)}</div>`;$('galleryPreview').append(tile);try{let previewUrl;try{previewUrl=URL.createObjectURL(f);galleryLocalUrls.push(previewUrl);const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=previewUrl;});}catch(e){previewUrl=await fileToDataURL(f);}tile.innerHTML=`<img alt=""><div class="small" style="padding:5px">${esc(f.name)}</div>`;tile.querySelector('img').src=previewUrl;}catch(err){tile.innerHTML=`<div class="small" style="padding:8px;color:#80612c">Không xem trước được trên trình duyệt này. Ảnh vẫn được giữ để thử tải trực tiếp khi lưu công thức.</div><div class="small" style="padding:5px">${esc(f.name)} · ${(f.size/1024/1024).toFixed(2)} MB</div>`;}}};
+
+ function openNewRecipe(){ $('recipeForm').reset();$('recipePreviewModal').classList.add('hidden');$('recipeId').value='';$('editorTitle').textContent='Thêm công thức mới';$('deleteRecipe').classList.add('hidden');$('coverPreview').classList.add('hidden');$('coverFile').value='';$('galleryFiles').value='';$('imageSource').value='';$('imageSourceUrl').value='';$('imageRights').value='';clearGalleryPreviews();galleryExisting=[];$('existingGallery').innerHTML='';renderCategoryChoices();document.querySelectorAll('.cat-check').forEach(c=>c.checked=false);renderIngredientRows();renderSteps([{instruction:''}]);hide($('formMsg'));switchTab('editor');}
+ $('coverFile').onchange=async()=>{const f=$('coverFile').files[0];$('coverPreview').classList.add('hidden');if(!f)return;if(!isSupportedImage(f)||f.size>10*1024*1024){alert('Ảnh phải là JPG, PNG hoặc WebP và không quá 10 MB.');$('coverFile').value='';return;}try{let previewUrl;try{previewUrl=URL.createObjectURL(f);const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=previewUrl;});}catch(e){previewUrl=await fileToDataURL(f);} $('coverPreview').src=previewUrl;$('coverPreview').classList.remove('hidden');}catch(err){msg($('formMsg'),'Không tạo được ảnh xem trước trên trình duyệt Android. Tệp vẫn được giữ; Studio sẽ thử tải trực tiếp khi lưu.',false);}};
+ async function editRecipe(id){try{const {data:r,error}=await sb.from('recipes').select('*').eq('id',id).single();if(error)throw error;const [rc,ri,rs,imgs,gals]=await Promise.all([sb.from('recipe_categories').select('category_id').eq('recipe_id',id),sb.from('recipe_ingredients').select('*').eq('recipe_id',id).order('sort_order'),sb.from('recipe_steps').select('*').eq('recipe_id',id).order('step_number'),sb.from('recipe_images').select('*').eq('recipe_id',id).eq('image_type','cover').limit(1),sb.from('recipe_images').select('*').eq('recipe_id',id).eq('image_type','gallery').order('sort_order')]);for(const x of [rc,ri,rs,imgs,gals])if(x.error)throw x.error;$('recipeId').value=id;$('title').value=r.title||'';$('titleEn').value=r.title_en||'';$('description').value=r.description||'';$('servings').value=r.servings??'';$('difficulty').value=r.difficulty||'';$('prep').value=r.prep_time_minutes??'';$('cook').value=r.cook_time_minutes??'';$('status').value=r.status;$('editorTitle').textContent='Chỉnh sửa công thức';$('deleteRecipe').classList.remove('hidden');renderCategoryChoices();const selected=(rc.data||[]).map(x=>x.category_id);document.querySelectorAll('.cat-check').forEach(c=>c.checked=selected.includes(c.value));renderIngredientRows(ri.data||[]);renderSteps(rs.data||[]);$('coverFile').value='';$('galleryFiles').value='';clearGalleryPreviews();$('coverPreview').classList.add('hidden');if(imgs.data?.[0]){const {data:u}=await sb.storage.from('recipe-media').createSignedUrl(imgs.data[0].storage_path,1800);if(u?.signedUrl){$('coverPreview').src=u.signedUrl;$('coverPreview').classList.remove('hidden');}}galleryExisting=[];for(const im of (gals.data||[])){const {data:u}=await sb.storage.from('recipe-media').createSignedUrl(im.storage_path,1800);if(u?.signedUrl)galleryExisting.push({...im,url:u.signedUrl});}const metaImage=imgs.data?.[0]||gals.data?.[0];$('imageSource').value=metaImage?.source_name||'';$('imageSourceUrl').value=metaImage?.source_url||'';$('imageRights').value=metaImage?.usage_rights||'';renderExistingGallery();hide($('formMsg'));switchTab('editor');}catch(e){alert('Không tải được công thức: '+e.message);}}
+ async function decodeImageForCanvas(file){
+   // Use FileReader first: on Android this is often more reliable than object URLs
+   // returned by document/content providers. createImageBitmap remains a fallback.
+   let dataUrl;
+   try { dataUrl=await fileToDataURL(file); } catch(e) { throw e; }
+   try { const img=await loadImageFromDataURL(dataUrl); return {source:img,width:img.naturalWidth,height:img.naturalHeight,close:()=>{}}; }
+   catch(firstError) {
+     try { if(typeof createImageBitmap==='function') { const bmp=await createImageBitmap(file); return {source:bmp,width:bmp.width,height:bmp.height,close:()=>bmp.close?.()}; } } catch(e) {}
+     throw firstError;
+   }
+ }
+ async function compressImage(file){
+   if(!file)return null;
+   if(!isSupportedImage(file))throw new Error('Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP. Nếu ảnh từ điện thoại là HEIC/HEIF, hãy lưu/chuyển thành JPG trước.');
+   let decoded;
+   try { decoded=await decodeImageForCanvas(file); }
+   catch(decodeError) {
+     // Upload original bytes if the Android picker blocks client-side decoding.
+     // Supabase Storage can receive the File directly without canvas conversion.
+     if(file.size<=10*1024*1024 && file.size>0) return file;
+     throw new Error(decodeError.message+' Ảnh gốc vượt giới hạn 10 MB hoặc không có dữ liệu.');
+   }
+   const max=1600,scale=Math.min(1,max/Math.max(decoded.width,decoded.height));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(decoded.width*scale));canvas.height=Math.max(1,Math.round(decoded.height*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});
+   if(!ctx){decoded.close();throw new Error('Trình duyệt không hỗ trợ xử lý ảnh.');}
+   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(decoded.source,0,0,canvas.width,canvas.height);decoded.close();
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.82));
+   if(!blob)throw new Error('Không thể tối ưu ảnh. Hãy thử chọn ảnh JPG hoặc PNG khác.');
+   return new File([blob],(file.name.replace(/\.[^.]+$/,'')||'image')+'.jpg',{type:'image/jpeg'});
+ }
+ function imageMeta(){return {source_name:val('imageSource')||null,source_url:val('imageSourceUrl')||null,usage_rights:val('imageRights')||null};}
+
+ async function checkedStep(label,fn){
+   try{
+     const result=await fn();
+     if(result?.error)throw result.error;
+     return result;
+   }catch(e){
+     const detail=e?.message||String(e);
+     const status=e?.statusCode||e?.status||'';
+     const network=(e instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(detail));
+     throw new Error(label+': '+(network?'Trình duyệt không nhận được phản hồi từ Supabase (có thể do kết nối, CORS hoặc request bị chặn). ':'')+detail+(status?' [HTTP '+status+']':''));
+   }
+ }
+ async function uploadCover(recipeId){
+   const original=$('coverFile').files[0];if(!original)return null;
+   let f;
+   try{f=await compressImage(original);}catch(e){throw new Error('Chuẩn bị ảnh đại diện: '+e.message);}
+   if(f.size>10*1024*1024)throw new Error('Ảnh sau tối ưu vẫn vượt quá 10 MB.');
+   const oldResult=await checkedStep('Đọc metadata ảnh đại diện cũ',()=>sb.from('recipe_images').select('id,storage_path').eq('recipe_id',recipeId).eq('image_type','cover'));
+   const old=oldResult.data;
+   if(old?.length){
+     const paths=old.map(x=>x.storage_path);
+     await checkedStep('Xóa file ảnh đại diện cũ khỏi Storage',()=>sb.storage.from('recipe-media').remove(paths));
+     await checkedStep('Xóa metadata ảnh đại diện cũ',()=>sb.from('recipe_images').delete().in('id',old.map(x=>x.id)));
+   }
+   const ext=(f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg');
+   const path=`official/${recipeId}/${Date.now()}.${ext}`;
+   await checkedStep('Gửi file ảnh đại diện lên bucket recipe-media',()=>sb.storage.from('recipe-media').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false}));
+   await checkedStep('Ghi metadata ảnh đại diện vào recipe_images',()=>sb.from('recipe_images').insert({recipe_id:recipeId,storage_path:path,image_type:'cover',alt_text:val('title'),...imageMeta()}));
+   return path;
+ }
+ async function uploadGallery(recipeId){
+   const files=[...$('galleryFiles').files];
+   for(let i=0;i<files.length;i++){
+     const original=files[i];let f;
+     try{f=await compressImage(original);}catch(e){throw new Error('Chuẩn bị ảnh thư viện số '+(i+1)+': '+e.message);}
+     if(f.size>10*1024*1024)throw new Error('Ảnh thư viện số '+(i+1)+' sau tối ưu vẫn vượt quá 10 MB.');
+     const ext=(f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg');
+     // Use the same simple object-key convention as the working cover upload.
+     const path=`official/${recipeId}/${Date.now()}-gallery-${i+1}.${ext}`;
+     const uploadResult=await checkedStep('Tải ảnh thư viện số '+(i+1)+' lên bucket recipe-media',()=>sb.storage.from('recipe-media').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false}));
+     if(!uploadResult?.data?.path)throw new Error('Supabase không trả về đường dẫn file sau khi upload ảnh thư viện.');
+     await checkedStep('Ghi metadata ảnh thư viện số '+(i+1),()=>sb.from('recipe_images').insert({recipe_id:recipeId,storage_path:path,image_type:'gallery',alt_text:val('title'),...imageMeta()}));
+   }
+   clearGalleryPreviews();$('galleryFiles').value='';
+ }
+
+
+
+ function auditCurrentRecipe(){
+   const issues=[];const title=val('title');const desc=val('description');
+   const cats=[...document.querySelectorAll('.cat-check:checked')];
+   const ing=[...$('ingredientRows').querySelectorAll('.ingredient-row')];
+   const validIng=ing.filter(x=>x.querySelector('.ir-id').value);
+   const steps=[...$('steps').querySelectorAll('.stepbox')].map(x=>x.querySelector('.step-instruction').value.trim()).filter(Boolean);
+   const hasCover=!!$('coverFile').files.length||!$('coverPreview').classList.contains('hidden');
+   const galleryCount=galleryExisting.length+$('galleryFiles').files.length;
+   if(!title)issues.push('Chưa nhập tên món ăn.');
+   if(!desc)issues.push('Chưa có mô tả món ăn.');
+   if(!cats.length)issues.push('Chưa chọn danh mục.');
+   if(!hasCover)issues.push('Chưa có ảnh đại diện.');
+   if(!validIng.length)issues.push('Chưa thêm nguyên liệu.');
+   if(validIng.some(x=>!x.querySelector('.ir-qty').value||!x.querySelector('.ir-unit').value.trim()))issues.push('Có nguyên liệu chưa có đủ số lượng hoặc đơn vị.');
+   if(!steps.length)issues.push('Chưa có bước thực hiện.');
+   if(steps.length&&steps.some(x=>x.length<12))issues.push('Có bước nấu quá ngắn; nên mô tả rõ thao tác.');
+   if(!$('imageRights').value&&(hasCover||galleryCount))issues.push('Chưa khai báo quyền sử dụng ảnh.');
+   if(!num('servings'))issues.push('Chưa khai báo khẩu phần.');
+   if(num('prep')===null||num('cook')===null)issues.push('Chưa khai báo đầy đủ thời gian chuẩn bị và nấu.');
+   return {issues,title,desc,cats,validIng,steps,hasCover,galleryCount};
+ }
+ function openRecipePreview(){
+   const a=auditCurrentRecipe();
+   const audit=$('qualityAudit');
+   audit.classList.toggle('error',a.issues.length>0);
+   audit.innerHTML=`<b>${a.issues.length?'Cần hoàn thiện '+a.issues.length+' mục':'Kiểm tra nội dung: đạt các tiêu chí cơ bản'}</b><ul class="audit-list">${a.issues.length?a.issues.map(x=>`<li class="audit-warn">${esc(x)}</li>`).join(''):'<li class="audit-ok">Tên món, danh mục, nguyên liệu, bước nấu và thông tin cơ bản đã được khai báo.</li>'}</ul><small class="muted">Đây là kiểm tra hỗ trợ biên tập, không thay thế việc kiểm duyệt nội dung và bản quyền.</small>`;
+   const cover=$('coverPreview').classList.contains('hidden')?'':$('coverPreview').src;
+   const cats=a.cats.map(x=>esc(x.parentElement.textContent.trim())).join(' · ');
+   const ingredients=a.validIng.map(x=>{const name=x.querySelector('.ir-id').selectedOptions[0]?.textContent||'';const qty=x.querySelector('.ir-qty').value;const unit=x.querySelector('.ir-unit').value;const note=x.querySelector('.ir-note').value;return `<li>${esc(name)}${qty?' — '+esc(qty)+' '+esc(unit):''}${note?' ('+esc(note)+')':''}${x.querySelector('.ir-optional').checked?' <i>(không bắt buộc)</i>':''}</li>`;}).join('');
+   const steps=[...$('steps').querySelectorAll('.stepbox')].map(x=>x.querySelector('.step-instruction').value.trim()).filter(Boolean).map((x,i)=>`<li>${esc(x)}</li>`).join('');
+   const imgs=[...$('existingGallery').querySelectorAll('img'),...$('galleryPreview').querySelectorAll('img')].map(x=>x.src).filter(Boolean);
+   const difficulty={easy:'Dễ',medium:'Trung bình',hard:'Khó'}[val('difficulty')]||'Chưa chọn';
+   $('recipePreviewContent').innerHTML=`<div><span class="pill">${esc(val('status')==='published'?'Đã xuất bản':val('status')==='archived'?'Lưu trữ':'Bản nháp')}</span>${cats?`<span class="pill green">${cats}</span>`:''}</div><h2>${esc(a.title||'Tên món ăn')}</h2>${val('titleEn')?`<p class="muted"><i>${esc(val('titleEn'))}</i></p>`:''}${cover?`<img class="preview-hero" src="${esc(cover)}" alt="Ảnh đại diện">`:''}<p>${esc(a.desc||'Chưa có mô tả.')}</p><p class="muted">Khẩu phần: ${esc(val('servings')||'—')} · Độ khó: ${difficulty} · Chuẩn bị: ${esc(val('prep')||'—')} phút · Nấu: ${esc(val('cook')||'—')} phút</p>${imgs.length?`<div class="preview-section"><h3>Thư viện ảnh (${imgs.length})</h3><div class="preview-gallery">${imgs.map(u=>`<img src="${esc(u)}" alt="Ảnh món ăn">`).join('')}</div></div>`:''}<div class="preview-section"><h3>Nguyên liệu</h3><ul>${ingredients||'<li class="muted">Chưa có nguyên liệu.</li>'}</ul></div><div class="preview-section"><h3>Cách thực hiện</h3><ol>${steps||'<li class="muted">Chưa có bước nấu.</li>'}</ol></div>`;
+   $('recipePreviewModal').classList.remove('hidden');
+ }
+ $('previewRecipeBtn').addEventListener('click',openRecipePreview);
+ const closePreview=()=> $('recipePreviewModal').classList.add('hidden');
+ $('closePreview').onclick=closePreview;$('closePreviewBottom').onclick=closePreview;
+ $('recipePreviewModal').addEventListener('click',e=>{if(e.target===$('recipePreviewModal'))closePreview();});
+ async function testStorageConnection(){
+   const b=$('testStorage');b.disabled=true;b.textContent='Đang kiểm tra…';
+   const lines=[];
+   const report=(name,ok,detail='')=>lines.push((ok?'✓ ':'✗ ')+name+(detail?' — '+detail:''));
+   try{
+     let session=null;
+     try{const r=await sb.auth.getSession();if(r.error)throw r.error;session=r.data?.session;if(!session)throw new Error('Chưa đăng nhập');report('Phiên đăng nhập',true,'đã có session');}
+     catch(e){report('Phiên đăng nhập',false,e.message||String(e));throw new Error(lines.join('\n'));}
+     try{const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;if(r.data?.role!=='admin')throw new Error('Tài khoản không có role admin');report('Database / profiles',true,'role admin');}
+     catch(e){report('Database / profiles',false,(e.code?e.code+' — ':'')+(e.message||String(e)));throw new Error(lines.join('\n'));}
+     try{const r=await sb.storage.from('recipe-media').list('official',{limit:1});if(r.error)throw r.error;report('Storage / recipe-media',true,'đã nhận phản hồi từ bucket');}
+     catch(e){report('Storage / recipe-media',false,(e.statusCode? 'HTTP '+e.statusCode+' — ':'')+(e.message||String(e)));throw new Error(lines.join('\n'));}
+     msg($('formMsg'),'KIỂM TRA THÀNH CÔNG\n'+lines.join('\n')+'\n\nKết nối Database và Storage hoạt động. Nếu upload vẫn lỗi, gửi ảnh màn hình lỗi mới để xác định bước upload.',false);
+   }catch(e){msg($('formMsg'),'KIỂM TRA CHƯA THÀNH CÔNG\n'+(e.message||String(e)),true);}
+   finally{b.disabled=false;b.textContent='Kiểm tra kết nối';}
+ }
+ $('testStorage').addEventListener('click',testStorageConnection);
+
+ $('recipeForm').onsubmit=async e=>{e.preventDefault();const b=$('saveRecipe');b.disabled=true;b.textContent='Đang lưu…';hide($('formMsg'));let stage='Kiểm tra dữ liệu';try{if(!val('title'))throw new Error('Vui lòng nhập tên món.');const editingId=val('recipeId');const {data:similar,error:similarError}=await sb.from('recipes').select('id,title,status').eq('source_type','official').ilike('title',val('title').trim()).limit(10);if(similarError)throw similarError;const duplicates=(similar||[]).filter(x=>x.id!==editingId);if(duplicates.length&&!confirm('Đã có công thức trùng tên hoặc gần trùng tên: '+duplicates.map(x=>'“'+x.title+'”').join(', ')+'.\n\nEm vẫn muốn lưu công thức này?'))throw new Error('Đã dừng lưu để kiểm tra tên công thức.');if(val('status')==='published'){const qa=auditCurrentRecipe();if(qa.issues.length&&!confirm('Công thức còn '+qa.issues.length+' mục cần hoàn thiện:\n- '+qa.issues.join('\n- ')+'\n\nEm vẫn muốn xuất bản?'))throw new Error('Đã dừng xuất bản để hoàn thiện nội dung.');}if(($('coverFile').files.length||$('galleryFiles').files.length)&&!val('imageRights'))throw new Error('Vui lòng chọn quyền sử dụng ảnh trước khi tải ảnh lên.');if(val('imageSourceUrl')&&!/^https?:\/\//i.test(val('imageSourceUrl')))throw new Error('Đường dẫn nguồn ảnh phải bắt đầu bằng https:// hoặc http://.');stage='Lưu thông tin công thức';const id=val('recipeId');const payload={title:val('title'),title_en:val('titleEn')||null,description:val('description')||null,source_type:'official',owner_id:null,created_by:currentUser.id,servings:num('servings'),prep_time_minutes:num('prep'),cook_time_minutes:num('cook'),difficulty:val('difficulty')||null,visibility:'public',status:val('status'),published_at:val('status')==='published'?new Date().toISOString():null};let recipeId=id;if(id){const {error}=await sb.from('recipes').update({...payload,created_by:currentUser.id}).eq('id',id);if(error)throw error;}else{const {data,error}=await sb.from('recipes').insert(payload).select('id').single();if(error)throw error;recipeId=data.id;}
+ stage='Lưu danh mục';const chosen=[...document.querySelectorAll('.cat-check:checked')].map(x=>({recipe_id:recipeId,category_id:x.value}));let del=await sb.from('recipe_categories').delete().eq('recipe_id',recipeId);if(del.error)throw del.error;if(chosen.length){const x=await sb.from('recipe_categories').insert(chosen);if(x.error)throw x.error;}
+ stage='Lưu nguyên liệu';del=await sb.from('recipe_ingredients').delete().eq('recipe_id',recipeId);if(del.error)throw del.error;const ingRows=[...$('ingredientRows').querySelectorAll('.ingredient-row')].map((x,i)=>({recipe_id:recipeId,ingredient_id:x.querySelector('.ir-id').value,quantity:x.querySelector('.ir-qty').value===''?null:Number(x.querySelector('.ir-qty').value),unit:x.querySelector('.ir-unit').value.trim()||null,preparation_note:x.querySelector('.ir-note').value.trim()||null,is_optional:x.querySelector('.ir-optional').checked,sort_order:i})).filter(x=>x.ingredient_id);if(ingRows.length){const x=await sb.from('recipe_ingredients').insert(ingRows);if(x.error)throw x.error;}
+ stage='Lưu các bước nấu';del=await sb.from('recipe_steps').delete().eq('recipe_id',recipeId);if(del.error)throw del.error;const stepRows=[...$('steps').querySelectorAll('.stepbox')].map((x,i)=>({recipe_id:recipeId,step_number:i+1,instruction:x.querySelector('.step-instruction').value.trim(),duration_seconds:x.querySelector('.step-duration').value===''?null:Number(x.querySelector('.step-duration').value),temperature_c:x.querySelector('.step-temp').value===''?null:Number(x.querySelector('.step-temp').value)})).filter(x=>x.instruction);if(!stepRows.length)throw new Error('Thêm ít nhất một bước thực hiện.');const sx=await sb.from('recipe_steps').insert(stepRows);if(sx.error)throw sx.error;
+ stage='Tải ảnh đại diện lên Storage';await uploadCover(recipeId);stage='Tải thư viện ảnh lên Storage';await uploadGallery(recipeId);stage='Cập nhật metadata ảnh';const metaUpdate=await sb.from('recipe_images').update(imageMeta()).eq('recipe_id',recipeId);if(metaUpdate.error)throw metaUpdate.error;msg($('formMsg'),'Đã lưu công thức, nguyên liệu, các bước, hình ảnh và thông tin nguồn ảnh thành công.');await loadStats();await loadRecipes();setTimeout(()=>switchTab('recipes'),700);
+ }catch(err){let detail=err?.message||String(err);if(err instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(detail)){detail='Trình duyệt không nhận được phản hồi mạng từ Supabase. Kiểm tra kết nối mạng, sau đó thử lại. Nếu lỗi xảy ra ở bước tải ảnh, cần kiểm tra Storage/CORS và chính sách Storage của bucket recipe-media. Chi tiết: '+detail;}msg($('formMsg'),'Lỗi tại bước: '+stage+'. '+detail,true);}finally{b.disabled=false;b.textContent='Lưu công thức';}};
+ async function exportBackup(){const btn=$('backupBtn');btn.disabled=true;btn.textContent='Đang tạo…';try{const tables=['recipes','recipe_categories','recipe_ingredients','recipe_steps','recipe_images'];const backup={app:'Bep Nha Studio',version:'2.0',exported_at:new Date().toISOString(),note:'Sao lưu dữ liệu và metadata ảnh. File này không chứa nội dung nhị phân của ảnh trong Storage.',tables:{}};for(const table of tables){const {data,error}=await sb.from(table).select('*');if(error)throw new Error(table+': '+error.message);backup.tables[table]=data||[];}const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Bep_Nha_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);msg($('globalMsg'),'Đã xuất file sao lưu JSON. Lưu ý: ảnh vẫn nằm trong Supabase Storage; file sao lưu chỉ chứa đường dẫn và thông tin ảnh.');}catch(e){msg($('globalMsg'),'Không thể sao lưu: '+e.message,true);}finally{btn.disabled=false;btn.textContent='↓ Sao lưu dữ liệu';}}
+
+ function exportRecipeCSV(){
+   if(!currentRecipeRows.length){alert('Không có công thức trong danh sách hiện tại để xuất.');return;}
+   const headers=['Tên món','Mô tả','Trạng thái','Thời gian chuẩn bị (phút)','Thời gian nấu (phút)','Tổng thời gian (phút)','ID'];
+   const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+   const lines=[headers.map(cell).join(','),...currentRecipeRows.map(r=>[r.title,r.description,r.status,r.prep_time_minutes,r.cook_time_minutes,(Number(r.prep_time_minutes)||0)+(Number(r.cook_time_minutes)||0),r.id].map(cell).join(','))];
+   const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Bep_Nha_Danh_sach_cong_thuc_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);msg($('globalMsg'),'Đã xuất '+currentRecipeRows.length+' công thức theo bộ lọc hiện tại.');
+ }
+ $('csvBtn').onclick=exportRecipeCSV;
+
+ $('backupBtn').onclick=exportBackup;
+ $('deleteRecipe').onclick=async()=>{const id=val('recipeId');if(!id||!confirm('Xóa công thức này và các dữ liệu liên quan? Thao tác không thể hoàn tác.'))return;const {error}=await sb.from('recipes').delete().eq('id',id);if(error){msg($('formMsg'),error.message,true);return;}await loadStats();switchTab('recipes');};
+ sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;showLogin();}});
+ boot();
+})();
+</script></body></html>
